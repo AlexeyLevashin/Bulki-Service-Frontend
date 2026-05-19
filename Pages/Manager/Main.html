@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АРМ Менеджера по закупкам</title>
+    <link rel="stylesheet" href="../../styles/Main.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <span class="logo-icon">📦</span>
+        <span class="logo-text">Кондитер<b>Закупка</b></span>
+    </div>
+
+    <nav class="nav-tabs">
+        <a href="#" class="tab active">Каталог продукции</a>
+        <a href="#" class="tab">Мои заказы</a>
+        <a href="#" class="tab">Аналитика</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="btn btn-primary" onclick="openModal()">+ Оформить заказ</button>
+        <button class="icon-btn">🔔</button>
+        <button class="icon-btn profile-btn">👤</button>
+    </div>
+</header>
+
+<main class="main-content">
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Каталог продукции (3)</h2>
+            <div class="search-bar">
+                <input type="text" placeholder="Найти товар по категории...">
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Сахар-песок (Мешок)</h3>
+                    <span class="badge badge-blue">Бакалея</span>
+                </div>
+                <div class="card-details">
+                    <p><span>Артикул:</span> #SAH-001</p>
+                    <p><span>Фасовка:</span> 50 кг</p>
+                    <p><span>Характеристики:</span> ГОСТ 33222-2015</p>
+                    <p><span>Цена:</span> 3 200 руб. / шт</p>
+                </div>
+                <button class="btn btn-primary card-btn">Посмотреть характеристики</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Мука пшеничная в/с</h3>
+                    <span class="badge badge-blue">Сырье</span>
+                </div>
+                <div class="card-details">
+                    <p><span>Артикул:</span> #MUK-002</p>
+                    <p><span>Фасовка:</span> 50 кг</p>
+                    <p><span>Характеристики:</span> Влажность 14.5%</p>
+                    <p><span>Цена:</span> 1 800 руб. / шт</p>
+                </div>
+                <button class="btn btn-primary card-btn">Посмотреть характеристики</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Какао-порошок алкализ.</h3>
+                    <span class="badge badge-blue">Добавки</span>
+                </div>
+                <div class="card-details">
+                    <p><span>Артикул:</span> #KAK-003</p>
+                    <p><span>Фасовка:</span> 25 кг</p>
+                    <p><span>Характеристики:</span> Жирность 10-12%</p>
+                    <p><span>Цена:</span> 8 500 руб. / шт</p>
+                </div>
+                <button class="btn btn-primary card-btn">Посмотреть характеристики</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Мои заказы (Отслеживание)</h2>
+            <select class="filter-select">
+                <option>Все статусы</option>
+                <option>В обработке</option>
+                <option>Доставлен</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>ID Заказа</th>
+                    <th>Товар</th>
+                    <th>Кол-во</th>
+                    <th>Статус</th>
+                    <th>Дата поставки</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-blue">#ORD-101</td>
+                    <td>Сахар-песок (Мешок)</td>
+                    <td>10 шт</td>
+                    <td><span class="status status-wait">В обработке</span></td>
+                    <td>01.06.2025</td>
+                    <td><button class="action-btn">👁️ История</button></td>
+                </tr>
+                <tr>
+                    <td class="text-blue">#ORD-102</td>
+                    <td>Какао-порошок алкализ.</td>
+                    <td>2 шт</td>
+                    <td><span class="status status-success">Доставлен</span></td>
+                    <td>28.05.2025</td>
+                    <td><button class="action-btn text-success">✔️ Подтвердить приемку</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<div id="orderModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Оформление заказа</h2>
+            <button class="close-btn" onclick="closeModal()">✖</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group full-width">
+                <label>Выбрать товар:</label>
+                <select class="form-input">
+                    <option>Сахар-песок (Мешок 50кг)</option>
+                    <option>Мука пшеничная в/с (Мешок 50кг)</option>
+                    <option>Какао-порошок (Мешок 25кг)</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Количество товара:</label>
+                    <input type="number" class="form-input" placeholder="Введите количество" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Желаемая дата поставки:</label>
+                    <input type="date" class="form-input">
+                </div>
+            </div>
+            <div class="form-group full-width">
+                <label>Периодичность поставок (Настроить регулярную доставку):</label>
+                <select class="form-input">
+                    <option>Единоразово</option>
+                    <option>Раз в неделю</option>
+                    <option>Раз в месяц</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal()">Отмена</button>
+            <button class="btn btn-primary" onclick="closeModal()">Сохранить заказ</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Простые скрипты для открытия/закрытия окна
+    function openModal() { document.getElementById('orderModal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('orderModal').style.display = 'none'; }
+</script>
+</body>
+</html>
